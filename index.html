@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alpaca AI &amp; Quantamental Paper Trading Dashboard</title>
+  <meta name="description" content="Live sanitized performance dashboard for automated AI and quantamental paper trading experiments." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <h1>Alpaca Strategy Lab</h1>
+          <p class="subtitle">Public sanitized telemetry · normalized returns &amp; exact ticker weights</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill pill-warn">Paper Trading · Not Financial Advice</span>
+        <span class="pill pill-muted" id="meta-updated">Loading data…</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Dashboard views">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="v2">V2 Quantamental</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="v1">V1 LLM Manager</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="health">System Health</button>
+    </nav>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <main id="app-content">
+      <!-- OVERVIEW TAB -->
+      <section class="tab-panel active" data-panel="overview">
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h2>V2 Quantamental Performance</h2>
+              <p class="card-sub">AI+Quant vs. Quant-Only Twin vs. 33-Stock Equal-Weight</p>
+            </div>
+            <div class="segmented" data-chart-toggle="v2">
+              <button class="seg-btn active" data-mode="index">Indexed 100</button>
+              <button class="seg-btn" data-mode="ret">Return %</button>
+              <button class="seg-btn" data-mode="dd">Drawdown %</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-v2-overview"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h2>V1 LLM Manager Performance</h2>
+              <p class="card-sub">Direct LLM Portfolio vs. 16-Stock Equal-Weight Benchmark</p>
+            </div>
+            <div class="segmented" data-chart-toggle="v1">
+              <button class="seg-btn active" data-mode="index">Indexed 100</button>
+              <button class="seg-btn" data-mode="ret">Return %</button>
+              <button class="seg-btn" data-mode="dd">Drawdown %</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chart-v1-overview"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Comparative Metrics</h2>
+              <p class="card-sub">All returns in % (no raw account dollar balances published)</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="comparison-table">
+              <thead>
+                <tr>
+                  <th>Strategy Book</th>
+                  <th>Days</th>
+                  <th>Cum Return %</th>
+                  <th>Ann Vol %</th>
+                  <th>Sharpe</th>
+                  <th>Sortino</th>
+                  <th>Max DD %</th>
+                  <th>Active Spread %</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- V2 QUANTAMENTAL TAB -->
+      <section class="tab-panel" data-panel="v2">
+        <div class="kpi-grid" id="v2-kpis"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>AI Sleeve &amp; Signal Telemetry</h2>
+                <p class="card-sub">Materiality deadzone &amp; thesis flag distribution</p>
+              </div>
+            </div>
+            <div id="v2-ai-sleeve"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Realized Rank IC &amp; Execution</h2>
+                <p class="card-sub">Spearman IC across horizons + fill-vs-close slippage</p>
+              </div>
+            </div>
+            <div id="v2-ic-exec"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>V2 Exact Holdings &amp; Weights (%)</h2>
+              <p class="card-sub" id="v2-holdings-sub">AI+Quant vs. Quant-Only Twin target allocation</p>
+            </div>
+            <div class="controls">
+              <input type="search" id="v2-search" class="input" placeholder="Filter ticker…" aria-label="Filter V2 ticker" />
+              <select id="v2-sector-filter" class="input" aria-label="Filter V2 sector">
+                <option value="">All sectors</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table sortable" id="v2-holdings-table">
+              <thead>
+                <tr>
+                  <th data-sort="symbol">Ticker</th>
+                  <th data-sort="sector">Sector</th>
+                  <th data-sort="ai_quant_weight_pct" class="num">AI+Quant %</th>
+                  <th data-sort="quant_only_weight_pct" class="num">Quant-Only %</th>
+                  <th data-sort="active_tilt_pct" class="num">Active Tilt %</th>
+                  <th>Weight Visual</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>V2 Sector Allocation (%)</h2>
+              <p class="card-sub">AI+Quant (emerald) vs. Quant-Only Twin (violet)</p>
+            </div>
+          </div>
+          <div id="v2-sectors"></div>
+        </div>
+      </section>
+
+      <!-- V1 LLM MANAGER TAB -->
+      <section class="tab-panel" data-panel="v1">
+        <div class="kpi-grid" id="v1-kpis"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>V1 Exact Holdings &amp; Weights (%)</h2>
+              <p class="card-sub" id="v1-holdings-sub">Latest valid LLM portfolio allocation</p>
+            </div>
+            <div class="controls">
+              <input type="search" id="v1-search" class="input" placeholder="Filter ticker…" aria-label="Filter V1 ticker" />
+              <select id="v1-sector-filter" class="input" aria-label="Filter V1 sector">
+                <option value="">All sectors</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table sortable" id="v1-holdings-table">
+              <thead>
+                <tr>
+                  <th data-sort="symbol">Ticker</th>
+                  <th data-sort="sector">Sector</th>
+                  <th data-sort="weight_pct" class="num">Weight %</th>
+                  <th>Weight Visual</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>V1 Sector Allocation (%)</h2>
+              <p class="card-sub">Latest clamped sector weights</p>
+            </div>
+          </div>
+          <div id="v1-sectors"></div>
+        </div>
+      </section>
+
+      <!-- SYSTEM HEALTH TAB -->
+      <section class="tab-panel" data-panel="health">
+        <div class="kpi-grid" id="health-kpis"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Daily Execution Status Matrix</h2>
+              <p class="card-sub">Green = live success · Amber = recovered after outage · Red = outage · Gray = gap</p>
+            </div>
+          </div>
+          <div id="health-matrix"></div>
+          <ul class="notes-list" id="health-notes"></ul>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>V2 Recent Runs</h2>
+                <p class="card-sub">Sanitized cadence, exposure, and shrinkage logs</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="v2-runs-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Cadence</th>
+                    <th class="num">Orders</th>
+                    <th class="num">Exposure %</th>
+                    <th class="num">Est Vol %</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>V1 Recent Runs</h2>
+                <p class="card-sub">Sanitized status, order count, and invested %</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="v1-runs-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th class="num">Orders</th>
+                    <th class="num">Invested %</th>
+                    <th class="num">Cash %</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="footer-disclaimer">Simulated paper trading experiment. Not financial advice.</span>
+      <a href="./data/dashboard.json" target="_blank" rel="noopener">View sanitized JSON</a>
+    </footer>
+  </div>
+
+  <div id="chart-tooltip" class="tooltip hidden" role="tooltip"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-23T05:18:06Z",
+  "disclaimer": "Simulated paper trading experiment. Performance shown in % / indexed-100 units. Not financial advice.",
+  "strategies": {
+    "v1": {
+      "name": "V1 LLM Portfolio Manager",
+      "subtitle": "Direct cross-sectional LLM allocation \u00b7 16 large-cap US equities",
+      "universe_size": 16,
+      "metrics": {
+        "ai": {
+          "trading_days": 13,
+          "start_date": "2026-12-03",
+          "end_date": "2026-12-22",
+          "cum_ret_pct": -3.37,
+          "ann_vol_pct": 14.98,
+          "sharpe": -4.9,
+          "sortino": -5.46,
+          "max_dd_pct": -6.48
+        },
+        "benchmark": {
+          "trading_days": 13,
+          "start_date": "2026-12-03",
+          "end_date": "2026-12-22",
+          "cum_ret_pct": -1.58,
+          "ann_vol_pct": 22.88,
+          "sharpe": -1.69,
+          "sortino": -2.43,
+          "max_dd_pct": -7.05
+        },
+        "active_alpha_pct": -1.79
+      },
+      "series": {
+        "dates": [
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-07",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-21",
+          "2026-12-22"
+        ],
+        "ai_index": [
+          100.0,
+          100.44,
+          99.58,
+          99.3,
+          97.9,
+          97.62,
+          96.61,
+          95.78,
+          93.93,
+          94.4,
+          95.3,
+          95.89,
+          96.63
+        ],
+        "benchmark_index": [
+          100.0,
+          99.66,
+          98.47,
+          99.01,
+          97.45,
+          95.96,
+          96.09,
+          94.59,
+          92.95,
+          95.38,
+          96.59,
+          98.13,
+          98.42
+        ],
+        "ai_ret_pct": [
+          0.0,
+          0.44,
+          -0.42,
+          -0.7,
+          -2.1,
+          -2.38,
+          -3.39,
+          -4.22,
+          -6.07,
+          -5.6,
+          -4.7,
+          -4.11,
+          -3.37
+        ],
+        "benchmark_ret_pct": [
+          0.0,
+          -0.34,
+          -1.53,
+          -0.99,
+          -2.55,
+          -4.04,
+          -3.91,
+          -5.41,
+          -7.05,
+          -4.62,
+          -3.41,
+          -1.87,
+          -1.58
+        ],
+        "ai_drawdown_pct": [
+          0.0,
+          0.0,
+          -0.85,
+          -1.13,
+          -2.53,
+          -2.8,
+          -3.81,
+          -4.63,
+          -6.48,
+          -6.01,
+          -5.11,
+          -4.52,
+          -3.8
+        ],
+        "benchmark_drawdown_pct": [
+          0.0,
+          -0.34,
+          -1.53,
+          -0.99,
+          -2.55,
+          -4.04,
+          -3.91,
+          -5.41,
+          -7.05,
+          -4.62,
+          -3.41,
+          -1.87,
+          -1.58
+        ],
+        "active_spread_pct": [
+          0.0,
+          0.78,
+          1.11,
+          0.29,
+          0.45,
+          1.66,
+          0.52,
+          1.19,
+          0.98,
+          -0.98,
+          -1.29,
+          -2.24,
+          -1.79
+        ]
+      },
+      "holdings": [
+        {
+          "symbol": "V",
+          "sector": "Financials",
+          "weight_pct": 16.0
+        },
+        {
+          "symbol": "LLY",
+          "sector": "Healthcare",
+          "weight_pct": 13.0
+        },
+        {
+          "symbol": "COST",
+          "sector": "ConsStaples",
+          "weight_pct": 12.0
+        },
+        {
+          "symbol": "HD",
+          "sector": "ConsDiscretionary",
+          "weight_pct": 11.0
+        },
+        {
+          "symbol": "AMZN",
+          "sector": "ConsDiscretionary",
+          "weight_pct": 8.0
+        },
+        {
+          "symbol": "GE",
+          "sector": "Industrials",
+          "weight_pct": 8.0
+        },
+        {
+          "symbol": "META",
+          "sector": "CommServices",
+          "weight_pct": 7.0
+        },
+        {
+          "symbol": "NEE",
+          "sector": "EnergyUtilities",
+          "weight_pct": 5.0
+        },
+        {
+          "symbol": "WMT",
+          "sector": "ConsStaples",
+          "weight_pct": 4.0
+        }
+      ],
+      "invested_pct": 84.0,
+      "cash_pct": 16.0,
+      "sectors": [
+        {
+          "sector": "ConsDiscretionary",
+          "weight_pct": 19.0
+        },
+        {
+          "sector": "ConsStaples",
+          "weight_pct": 16.0
+        },
+        {
+          "sector": "Financials",
+          "weight_pct": 16.0
+        },
+        {
+          "sector": "Healthcare",
+          "weight_pct": 13.0
+        },
+        {
+          "sector": "Industrials",
+          "weight_pct": 8.0
+        },
+        {
+          "sector": "CommServices",
+          "weight_pct": 7.0
+        },
+        {
+          "sector": "EnergyUtilities",
+          "weight_pct": 5.0
+        }
+      ],
+      "activity": {
+        "total_orders": 16,
+        "live_success_days": 10,
+        "recovered_outage_days": 0,
+        "unrecovered_outage_days": 3,
+        "day_uptime_pct": 76.9,
+        "missing_trading_days": [
+          "2026-12-08"
+        ],
+        "recent_runs": [
+          {
+            "date": "2026-12-22",
+            "status": "outage",
+            "orders_count": 0,
+            "invested_pct": null,
+            "cash_pct": null
+          },
+          {
+            "date": "2026-12-21",
+            "status": "outage",
+            "orders_count": 0,
+            "invested_pct": null,
+            "cash_pct": null
+          },
+          {
+            "date": "2026-12-18",
+            "status": "ok",
+            "orders_count": 1,
+            "invested_pct": 84.0,
+            "cash_pct": 16.0
+          },
+          {
+            "date": "2026-12-17",
+            "status": "ok",
+            "orders_count": 0,
+            "invested_pct": 72.0,
+            "cash_pct": 28.0
+          },
+          {
+            "date": "2026-12-16",
+            "status": "ok",
+            "orders_count": 3,
+            "invested_pct": 68.0,
+            "cash_pct": 32.0
+          },
+          {
+            "date": "2026-12-15",
+            "status": "ok",
+            "orders_count": 0,
+            "invested_pct": 70.0,
+            "cash_pct": 30.0
+          },
+          {
+            "date": "2026-12-14",
+            "status": "ok",
+            "orders_count": 1,
+            "invested_pct": 80.0,
+            "cash_pct": 20.0
+          },
+          {
+            "date": "2026-12-11",
+            "status": "ok",
+            "orders_count": 1,
+            "invested_pct": 81.0,
+            "cash_pct": 19.0
+          },
+          {
+            "date": "2026-12-10",
+            "status": "ok",
+            "orders_count": 0,
+            "invested_pct": 90.0,
+            "cash_pct": 10.0
+          },
+          {
+            "date": "2026-12-09",
+            "status": "ok",
+            "orders_count": 2,
+            "invested_pct": 92.0,
+            "cash_pct": 8.0
+          },
+          {
+            "date": "2026-12-07",
+            "status": "outage",
+            "orders_count": 0,
+            "invested_pct": null,
+            "cash_pct": null
+          },
+          {
+            "date": "2026-12-04",
+            "status": "ok",
+            "orders_count": 1,
+            "invested_pct": 92.0,
+            "cash_pct": 8.0
+          },
+          {
+            "date": "2026-12-03",
+            "status": "ok",
+            "orders_count": 7,
+            "invested_pct": 90.0,
+            "cash_pct": 10.0
+          }
+        ]
+      }
+    },
+    "v2": {
+      "name": "V2 Decoupled Quantamental",
+      "subtitle": "Ledoit-Wolf covariance \u00b7 weekly quant factors + daily AI news overlay \u00b7 33 stocks",
+      "universe_size": 33,
+      "metrics": {
+        "ai_quant": {
+          "trading_days": 10,
+          "start_date": "2026-12-07",
+          "end_date": "2026-12-22",
+          "cum_ret_pct": -2.65,
+          "ann_vol_pct": 21.26,
+          "sharpe": -4.42,
+          "sortino": -5.31,
+          "max_dd_pct": -6.73
+        },
+        "quant_only": {
+          "trading_days": 10,
+          "start_date": "2026-12-07",
+          "end_date": "2026-12-22",
+          "cum_ret_pct": -2.57,
+          "ann_vol_pct": 21.56,
+          "sharpe": -4.23,
+          "sortino": -5.14,
+          "max_dd_pct": -6.72
+        },
+        "equal_weight": {
+          "trading_days": 10,
+          "start_date": "2026-12-07",
+          "end_date": "2026-12-22",
+          "cum_ret_pct": -0.17,
+          "ann_vol_pct": 21.14,
+          "sharpe": -1.03,
+          "sortino": -1.5,
+          "max_dd_pct": -5.08
+        },
+        "spread_vs_quant_only_pct": -0.08,
+        "spread_vs_equal_weight_pct": -2.48
+      },
+      "series": {
+        "dates": [
+          "2026-12-07",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-14",
+          "2026-12-15",
+          "2026-12-16",
+          "2026-12-17",
+          "2026-12-18",
+          "2026-12-22"
+        ],
+        "ai_quant_index": [
+          100.0,
+          100.09,
+          98.8,
+          97.13,
+          96.65,
+          95.32,
+          93.35,
+          94.26,
+          95.5,
+          97.35
+        ],
+        "quant_only_index": [
+          100.0,
+          100.03,
+          98.81,
+          97.18,
+          96.69,
+          95.4,
+          93.32,
+          94.31,
+          95.56,
+          97.43
+        ],
+        "equal_weight_index": [
+          100.0,
+          100.14,
+          98.93,
+          97.89,
+          97.96,
+          96.81,
+          95.05,
+          96.89,
+          98.21,
+          99.83
+        ],
+        "ai_quant_ret_pct": [
+          0.0,
+          0.09,
+          -1.2,
+          -2.87,
+          -3.35,
+          -4.68,
+          -6.65,
+          -5.74,
+          -4.5,
+          -2.65
+        ],
+        "quant_only_ret_pct": [
+          0.0,
+          0.03,
+          -1.19,
+          -2.82,
+          -3.31,
+          -4.6,
+          -6.68,
+          -5.69,
+          -4.44,
+          -2.57
+        ],
+        "equal_weight_ret_pct": [
+          0.0,
+          0.14,
+          -1.07,
+          -2.11,
+          -2.04,
+          -3.19,
+          -4.95,
+          -3.11,
+          -1.79,
+          -0.17
+        ],
+        "ai_quant_drawdown_pct": [
+          0.0,
+          0.0,
+          -1.28,
+          -2.95,
+          -3.43,
+          -4.76,
+          -6.73,
+          -5.82,
+          -4.59,
+          -2.74
+        ],
+        "quant_only_drawdown_pct": [
+          0.0,
+          0.0,
+          -1.23,
+          -2.86,
+          -3.35,
+          -4.63,
+          -6.72,
+          -5.73,
+          -4.48,
+          -2.61
+        ],
+        "equal_weight_drawdown_pct": [
+          0.0,
+          0.0,
+          -1.21,
+          -2.25,
+          -2.18,
+          -3.32,
+          -5.08,
+          -3.25,
+          -1.93,
+          -0.31
+        ],
+        "vs_quant_only_pct": [
+          0.0,
+          0.06,
+          -0.01,
+          -0.05,
+          -0.04,
+          -0.08,
+          0.03,
+          -0.05,
+          -0.06,
+          -0.08
+        ],
+        "vs_equal_weight_pct": [
+          0.0,
+          -0.05,
+          -0.13,
+          -0.76,
+          -1.31,
+          -1.49,
+          -1.7,
+          -2.63,
+          -2.71,
+          -2.48
+        ]
+      },
+      "holdings": [
+        {
+          "symbol": "ABBV",
+          "sector": "Healthcare",
+          "ai_quant_weight_pct": 9.5,
+          "quant_only_weight_pct": 9.5,
+          "active_tilt_pct": 0.0
+        },
+        {
+          "symbol": "SPG",
+          "sector": "RealEstate",
+          "ai_quant_weight_pct": 9.5,
+          "quant_only_weight_pct": 9.5,
+          "active_tilt_pct": 0.0
+        },
+        {
+          "symbol": "CVX",
+          "sector": "Energy",
+          "ai_quant_weight_pct": 9.15,
+          "quant_only_weight_pct": 8.97,
+          "active_tilt_pct": 0.18
+        },
+        {
+          "symbol": "CB",
+          "sector": "Financials",
+          "ai_quant_weight_pct": 9.04,
+          "quant_only_weight_pct": 8.46,
+          "active_tilt_pct": 0.58
+        },
+        {
+          "symbol": "COP",
+          "sector": "Energy",
+          "ai_quant_weight_pct": 8.22,
+          "quant_only_weight_pct": 8.35,
+          "active_tilt_pct": -0.13
+        },
+        {
+          "symbol": "COST",
+          "sector": "ConsStaples",
+          "ai_quant_weight_pct": 8.07,
+          "quant_only_weight_pct": 8.4,
+          "active_tilt_pct": -0.33
+        },
+        {
+          "symbol": "UNP",
+          "sector": "Industrials",
+          "ai_quant_weight_pct": 7.87,
+          "quant_only_weight_pct": 8.14,
+          "active_tilt_pct": -0.27
+        },
+        {
+          "symbol": "V",
+          "sector": "Financials",
+          "ai_quant_weight_pct": 7.46,
+          "quant_only_weight_pct": 7.74,
+          "active_tilt_pct": -0.28
+        },
+        {
+          "symbol": "XOM",
+          "sector": "Energy",
+          "ai_quant_weight_pct": 6.38,
+          "quant_only_weight_pct": 6.43,
+          "active_tilt_pct": -0.05
+        },
+        {
+          "symbol": "LLY",
+          "sector": "Healthcare",
+          "ai_quant_weight_pct": 6.19,
+          "quant_only_weight_pct": 6.44,
+          "active_tilt_pct": -0.25
+        },
+        {
+          "symbol": "PG",
+          "sector": "ConsStaples",
+          "ai_quant_weight_pct": 5.78,
+          "quant_only_weight_pct": 5.94,
+          "active_tilt_pct": -0.16
+        },
+        {
+          "symbol": "LIN",
+          "sector": "Materials",
+          "ai_quant_weight_pct": 4.06,
+          "quant_only_weight_pct": 4.06,
+          "active_tilt_pct": 0.0
+        },
+        {
+          "symbol": "JPM",
+          "sector": "Financials",
+          "ai_quant_weight_pct": 2.01,
+          "quant_only_weight_pct": 1.08,
+          "active_tilt_pct": 0.93
+        },
+        {
+          "symbol": "HD",
+          "sector": "ConsDiscretionary",
+          "ai_quant_weight_pct": 1.6,
+          "quant_only_weight_pct": 1.5,
+          "active_tilt_pct": 0.1
+        }
+      ],
+      "invested_pct": 94.83,
+      "cash_pct": 5.17,
+      "quant_only_invested_pct": 94.51,
+      "quant_only_cash_pct": 5.49,
+      "sectors": [
+        {
+          "sector": "Energy",
+          "ai_quant_weight_pct": 23.75,
+          "quant_only_weight_pct": 23.75
+        },
+        {
+          "sector": "Financials",
+          "ai_quant_weight_pct": 18.51,
+          "quant_only_weight_pct": 17.28
+        },
+        {
+          "sector": "Healthcare",
+          "ai_quant_weight_pct": 15.69,
+          "quant_only_weight_pct": 15.94
+        },
+        {
+          "sector": "ConsStaples",
+          "ai_quant_weight_pct": 13.85,
+          "quant_only_weight_pct": 14.34
+        },
+        {
+          "sector": "RealEstate",
+          "ai_quant_weight_pct": 9.5,
+          "quant_only_weight_pct": 9.5
+        },
+        {
+          "sector": "Industrials",
+          "ai_quant_weight_pct": 7.87,
+          "quant_only_weight_pct": 8.14
+        },
+        {
+          "sector": "Materials",
+          "ai_quant_weight_pct": 4.06,
+          "quant_only_weight_pct": 4.06
+        },
+        {
+          "sector": "ConsDiscretionary",
+          "ai_quant_weight_pct": 1.6,
+          "quant_only_weight_pct": 1.5
+        }
+      ],
+      "ai_sleeve": {
+        "total_ticker_day_obs": 230,
+        "above_deadzone_count": 76,
+        "above_deadzone_pct": 33.0,
+        "thesis_flag_counts": {
+          "neutral": 178,
+          "negative_catalyst": 20,
+          "positive_catalyst": 31,
+          "red_flag": 1
+        },
+        "daily_event_interventions": 0
+      },
+      "realized_ic": {
+        "1d": {
+          "quant": {
+            "n": 7,
+            "mean": -0.2331
+          },
+          "ai": {
+            "n": 7,
+            "mean": 0.0306
+          },
+          "combined": {
+            "n": 7,
+            "mean": -0.2025
+          }
+        },
+        "5d": {
+          "quant": {
+            "n": 5,
+            "mean": -0.3966
+          },
+          "ai": {
+            "n": 5,
+            "mean": -0.0789
+          },
+          "combined": {
+            "n": 5,
+            "mean": -0.3993
+          }
+        },
+        "20d": {
+          "quant": {
+            "n": 0,
+            "mean": null
+          },
+          "ai": {
+            "n": 0,
+            "mean": null
+          },
+          "combined": {
+            "n": 0,
+            "mean": null
+          }
+        }
+      },
+      "execution": {
+        "fill_vs_close_count": 19,
+        "fill_vs_close_mean_bps": -1.41,
+        "fill_vs_close_min_bps": -12.04,
+        "fill_vs_close_max_bps": 18.42,
+        "order_counts": {
+          "ai_quant": 19,
+          "quant_only": 19,
+          "equal_weight": 33
+        }
+      },
+      "activity": {
+        "cadence_counts": {
+          "WEEKLY_FULL_REBALANCE": 3,
+          "DAILY_EVENT_MONITOR": 7
+        },
+        "live_success_days": 9,
+        "recovered_outage_days": 1,
+        "unrecovered_outage_days": 0,
+        "day_uptime_pct": 100.0,
+        "missing_trading_days": [
+          "2026-12-08",
+          "2026-12-21"
+        ],
+        "recent_runs": [
+          {
+            "date": "2026-12-22",
+            "cadence": "WEEKLY_FULL_REBALANCE",
+            "status": "recovered",
+            "orders_count": 3,
+            "exposure_pct": 94.8,
+            "est_port_vol_pct": 12.41,
+            "lw_shrinkage_delta": 0.183
+          },
+          {
+            "date": "2026-12-18",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 94.9,
+            "est_port_vol_pct": 12.26,
+            "lw_shrinkage_delta": 0.182
+          },
+          {
+            "date": "2026-12-17",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 94.8,
+            "est_port_vol_pct": 12.14,
+            "lw_shrinkage_delta": 0.181
+          },
+          {
+            "date": "2026-12-16",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 94.7,
+            "est_port_vol_pct": 12.25,
+            "lw_shrinkage_delta": 0.178
+          },
+          {
+            "date": "2026-12-15",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 94.9,
+            "est_port_vol_pct": 11.92,
+            "lw_shrinkage_delta": 0.18
+          },
+          {
+            "date": "2026-12-14",
+            "cadence": "WEEKLY_FULL_REBALANCE",
+            "status": "ok",
+            "orders_count": 2,
+            "exposure_pct": 95.0,
+            "est_port_vol_pct": 11.96,
+            "lw_shrinkage_delta": 0.18
+          },
+          {
+            "date": "2026-12-11",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 92.7,
+            "est_port_vol_pct": 11.31,
+            "lw_shrinkage_delta": 0.18
+          },
+          {
+            "date": "2026-12-10",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 92.8,
+            "est_port_vol_pct": 11.12,
+            "lw_shrinkage_delta": 0.179
+          },
+          {
+            "date": "2026-12-09",
+            "cadence": "DAILY_EVENT_MONITOR",
+            "status": "ok",
+            "orders_count": 0,
+            "exposure_pct": 92.9,
+            "est_port_vol_pct": 11.26,
+            "lw_shrinkage_delta": 0.176
+          },
+          {
+            "date": "2026-12-07",
+            "cadence": "WEEKLY_FULL_REBALANCE",
+            "status": "ok",
+            "orders_count": 14,
+            "exposure_pct": 94.3,
+            "est_port_vol_pct": 11.57,
+            "lw_shrinkage_delta": 0.176
+          }
+        ]
+      }
+    }
+  },
+  "health": {
+    "latest_market_date": "2026-12-22",
+    "v1_day_uptime_pct": 76.9,
+    "v2_day_uptime_pct": 100.0,
+    "daily_matrix": [
+      {
+        "date": "2026-12-03",
+        "v1": "ok",
+        "v2": "not_started"
+      },
+      {
+        "date": "2026-12-04",
+        "v1": "ok",
+        "v2": "not_started"
+      },
+      {
+        "date": "2026-12-07",
+        "v1": "outage",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-08",
+        "v1": "missing",
+        "v2": "missing"
+      },
+      {
+        "date": "2026-12-09",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-10",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-11",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-14",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-15",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-16",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-17",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-18",
+        "v1": "ok",
+        "v2": "ok"
+      },
+      {
+        "date": "2026-12-21",
+        "v1": "outage",
+        "v2": "not_started"
+      },
+      {
+        "date": "2026-12-22",
+        "v1": "outage",
+        "v2": "recovered"
+      }
+    ],
+    "notes": [
+      "V1 had 3 trading day(s) without a live LLM decision.",
+      "V2 recovered automatically from an earlier LLM outage on 1 trading day(s).",
+      "1 scheduled weekday gap(s) detected in historical logs."
+    ]
+  }
+}
