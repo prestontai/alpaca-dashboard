@@ -454,13 +454,17 @@ h2 {
   color: var(--subtle);
 }
 
-.matrix-grid {
-  display: grid;
-  grid-template-columns: 56px repeat(auto-fit, minmax(46px, 1fr));
-  gap: 6px;
-  align-items: center;
+.matrix-scroll {
   overflow-x: auto;
   padding-bottom: 6px;
+}
+
+.matrix-grid {
+  display: inline-grid;
+  min-width: 100%;
+  grid-template-columns: 52px repeat(var(--cols, 15), minmax(46px, 1fr));
+  gap: 6px;
+  align-items: center;
 }
 
 .matrix-label {

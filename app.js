@@ -536,7 +536,7 @@
     const cellText = { ok: "OK", recovered: "REC", outage: "ERR", missing: "GAP", not_started: "·" };
     const v2Row = `<div class="matrix-label">V2</div>` + matrix.map((m) => `<div class="matrix-cell cell-${esc(m.v2)}" title="${esc(m.date)}: ${esc(m.v2)}">${cellText[m.v2] || "·"}</div>`).join("");
     const v1Row = `<div class="matrix-label">V1</div>` + matrix.map((m) => `<div class="matrix-cell cell-${esc(m.v1)}" title="${esc(m.date)}: ${esc(m.v1)}">${cellText[m.v1] || "·"}</div>`).join("");
-    document.getElementById("health-matrix").innerHTML = `<div class="matrix-grid">${headerRow}${v2Row}${v1Row}</div>`;
+    document.getElementById("health-matrix").innerHTML = `<div class="matrix-scroll"><div class="matrix-grid" style="--cols:${Math.max(1, matrix.length)}">${headerRow}${v2Row}${v1Row}</div></div>`;
 
     document.getElementById("health-notes").innerHTML = (d.health.notes || []).map((n) => `<li>${esc(n)}</li>`).join("") || `<li>All monitored runs healthy.</li>`;
 
