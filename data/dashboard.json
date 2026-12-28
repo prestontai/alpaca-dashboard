@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-24T15:16:04Z",
+  "generated_at_utc": "2026-12-28T15:16:01Z",
   "disclaimer": "Simulated paper trading experiment. Performance shown in % / indexed-100 units. Not financial advice.",
   "strategies": {
     "v1": {
@@ -9,26 +9,26 @@
       "universe_size": 16,
       "metrics": {
         "ai": {
-          "trading_days": 15,
+          "trading_days": 16,
           "start_date": "2026-12-03",
-          "end_date": "2026-12-24",
-          "cum_ret_pct": -2.29,
-          "ann_vol_pct": 14.6,
-          "sharpe": -2.96,
-          "sortino": -3.48,
+          "end_date": "2026-12-28",
+          "cum_ret_pct": -2.32,
+          "ann_vol_pct": 14.08,
+          "sharpe": -2.93,
+          "sortino": -3.43,
           "max_dd_pct": -6.48
         },
         "benchmark": {
-          "trading_days": 15,
+          "trading_days": 16,
           "start_date": "2026-12-03",
-          "end_date": "2026-12-24",
-          "cum_ret_pct": 0.0,
-          "ann_vol_pct": 21.74,
-          "sharpe": -0.22,
-          "sortino": -0.32,
+          "end_date": "2026-12-28",
+          "cum_ret_pct": -0.3,
+          "ann_vol_pct": 20.98,
+          "sharpe": -0.47,
+          "sortino": -0.69,
           "max_dd_pct": -7.05
         },
-        "active_alpha_pct": -2.29
+        "active_alpha_pct": -2.02
       },
       "series": {
         "dates": [
@@ -46,7 +46,8 @@
           "2026-12-21",
           "2026-12-22",
           "2026-12-23",
-          "2026-12-24"
+          "2026-12-24",
+          "2026-12-28"
         ],
         "ai_index": [
           100.0,
@@ -63,7 +64,8 @@
           95.89,
           96.63,
           97.15,
-          97.71
+          97.71,
+          97.68
         ],
         "benchmark_index": [
           100.0,
@@ -80,7 +82,8 @@
           98.13,
           98.42,
           99.14,
-          100.0
+          100.0,
+          99.7
         ],
         "ai_ret_pct": [
           0.0,
@@ -97,7 +100,8 @@
           -4.11,
           -3.37,
           -2.85,
-          -2.29
+          -2.29,
+          -2.32
         ],
         "benchmark_ret_pct": [
           0.0,
@@ -114,7 +118,8 @@
           -1.87,
           -1.58,
           -0.86,
-          0.0
+          0.0,
+          -0.3
         ],
         "ai_drawdown_pct": [
           0.0,
@@ -131,7 +136,8 @@
           -4.52,
           -3.8,
           -3.28,
-          -2.71
+          -2.71,
+          -2.75
         ],
         "benchmark_drawdown_pct": [
           0.0,
@@ -148,7 +154,8 @@
           -1.87,
           -1.58,
           -0.86,
-          0.0
+          0.0,
+          -0.3
         ],
         "active_spread_pct": [
           0.0,
@@ -165,7 +172,8 @@
           -2.24,
           -1.79,
           -1.99,
-          -2.29
+          -2.29,
+          -2.02
         ]
       },
       "holdings": [
@@ -251,12 +259,19 @@
         "total_orders": 16,
         "live_success_days": 10,
         "recovered_outage_days": 0,
-        "unrecovered_outage_days": 5,
-        "day_uptime_pct": 66.7,
+        "unrecovered_outage_days": 6,
+        "day_uptime_pct": 62.5,
         "missing_trading_days": [
           "2026-12-08"
         ],
         "recent_runs": [
+          {
+            "date": "2026-12-28",
+            "status": "outage",
+            "orders_count": 0,
+            "invested_pct": null,
+            "cash_pct": null
+          },
           {
             "date": "2026-12-24",
             "status": "outage",
@@ -354,13 +369,6 @@
             "orders_count": 1,
             "invested_pct": 92.0,
             "cash_pct": 8.0
-          },
-          {
-            "date": "2026-12-03",
-            "status": "ok",
-            "orders_count": 7,
-            "invested_pct": 90.0,
-            "cash_pct": 10.0
           }
         ]
       }
@@ -914,15 +922,10 @@
     }
   },
   "health": {
-    "latest_market_date": "2026-12-24",
-    "v1_day_uptime_pct": 66.7,
+    "latest_market_date": "2026-12-28",
+    "v1_day_uptime_pct": 62.5,
     "v2_day_uptime_pct": 83.3,
     "daily_matrix": [
-      {
-        "date": "2026-12-04",
-        "v1": "ok",
-        "v2": "not_started"
-      },
       {
         "date": "2026-12-07",
         "v1": "outage",
@@ -992,10 +995,15 @@
         "date": "2026-12-24",
         "v1": "outage",
         "v2": "outage"
+      },
+      {
+        "date": "2026-12-28",
+        "v1": "outage",
+        "v2": "not_started"
       }
     ],
     "notes": [
-      "V1 had 5 trading day(s) without a live LLM decision.",
+      "V1 had 6 trading day(s) without a live LLM decision.",
       "V2 recovered automatically from an earlier LLM outage on 1 trading day(s).",
       "1 scheduled weekday gap(s) detected in historical logs."
     ]
