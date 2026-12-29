@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T15:16:06Z",
+  "generated_at_utc": "2026-12-29T15:16:28Z",
   "disclaimer": "Simulated paper trading experiment. Performance shown in % / indexed-100 units. Not financial advice.",
   "strategies": {
     "v1": {
@@ -387,37 +387,37 @@
       "universe_size": 33,
       "metrics": {
         "ai_quant": {
-          "trading_days": 13,
+          "trading_days": 14,
           "start_date": "2026-12-07",
-          "end_date": "2026-12-28",
-          "cum_ret_pct": -1.25,
-          "ann_vol_pct": 19.09,
-          "sharpe": -2.17,
-          "sortino": -2.7,
+          "end_date": "2026-12-29",
+          "cum_ret_pct": -0.83,
+          "ann_vol_pct": 18.45,
+          "sharpe": -1.64,
+          "sortino": -2.06,
           "max_dd_pct": -6.73
         },
         "quant_only": {
-          "trading_days": 13,
+          "trading_days": 14,
           "start_date": "2026-12-07",
-          "end_date": "2026-12-28",
-          "cum_ret_pct": -1.13,
-          "ann_vol_pct": 19.35,
-          "sharpe": -1.98,
-          "sortino": -2.5,
+          "end_date": "2026-12-29",
+          "cum_ret_pct": -0.69,
+          "ann_vol_pct": 18.7,
+          "sharpe": -1.46,
+          "sortino": -1.85,
           "max_dd_pct": -6.72
         },
         "equal_weight": {
-          "trading_days": 13,
+          "trading_days": 14,
           "start_date": "2026-12-07",
-          "end_date": "2026-12-28",
-          "cum_ret_pct": 1.33,
-          "ann_vol_pct": 18.61,
-          "sharpe": 0.76,
-          "sortino": 1.14,
+          "end_date": "2026-12-29",
+          "cum_ret_pct": 1.61,
+          "ann_vol_pct": 17.84,
+          "sharpe": 1.02,
+          "sortino": 1.51,
           "max_dd_pct": -5.08
         },
-        "spread_vs_quant_only_pct": -0.12,
-        "spread_vs_equal_weight_pct": -2.58
+        "spread_vs_quant_only_pct": -0.14,
+        "spread_vs_equal_weight_pct": -2.44
       },
       "series": {
         "dates": [
@@ -433,7 +433,8 @@
           "2026-12-22",
           "2026-12-23",
           "2026-12-24",
-          "2026-12-28"
+          "2026-12-28",
+          "2026-12-29"
         ],
         "ai_quant_index": [
           100.0,
@@ -448,7 +449,8 @@
           97.35,
           97.81,
           98.23,
-          98.75
+          98.75,
+          99.17
         ],
         "quant_only_index": [
           100.0,
@@ -463,7 +465,8 @@
           97.43,
           97.9,
           98.31,
-          98.87
+          98.87,
+          99.31
         ],
         "equal_weight_index": [
           100.0,
@@ -478,7 +481,8 @@
           99.83,
           100.55,
           101.2,
-          101.33
+          101.33,
+          101.61
         ],
         "ai_quant_ret_pct": [
           0.0,
@@ -493,7 +497,8 @@
           -2.65,
           -2.19,
           -1.77,
-          -1.25
+          -1.25,
+          -0.83
         ],
         "quant_only_ret_pct": [
           0.0,
@@ -508,7 +513,8 @@
           -2.57,
           -2.1,
           -1.69,
-          -1.13
+          -1.13,
+          -0.69
         ],
         "equal_weight_ret_pct": [
           0.0,
@@ -523,7 +529,8 @@
           -0.17,
           0.55,
           1.2,
-          1.33
+          1.33,
+          1.61
         ],
         "ai_quant_drawdown_pct": [
           0.0,
@@ -538,7 +545,8 @@
           -2.74,
           -2.28,
           -1.86,
-          -1.34
+          -1.34,
+          -0.92
         ],
         "quant_only_drawdown_pct": [
           0.0,
@@ -553,7 +561,8 @@
           -2.61,
           -2.13,
           -1.72,
-          -1.16
+          -1.16,
+          -0.73
         ],
         "equal_weight_drawdown_pct": [
           0.0,
@@ -566,6 +575,7 @@
           -3.25,
           -1.93,
           -0.31,
+          0.0,
           0.0,
           0.0,
           0.0
@@ -583,7 +593,8 @@
           -0.08,
           -0.09,
           -0.08,
-          -0.12
+          -0.12,
+          -0.14
         ],
         "vs_equal_weight_pct": [
           0.0,
@@ -598,7 +609,8 @@
           -2.48,
           -2.74,
           -2.97,
-          -2.58
+          -2.58,
+          -2.44
         ]
       },
       "holdings": [
@@ -818,17 +830,26 @@
         "cadence_counts": {
           "WEEKLY_FULL_REBALANCE": 3,
           "DAILY_EVENT_MONITOR": 7,
-          "UNKNOWN": 3
+          "UNKNOWN": 4
         },
         "live_success_days": 9,
         "recovered_outage_days": 1,
-        "unrecovered_outage_days": 3,
-        "day_uptime_pct": 76.9,
+        "unrecovered_outage_days": 4,
+        "day_uptime_pct": 71.4,
         "missing_trading_days": [
           "2026-12-08",
           "2026-12-21"
         ],
         "recent_runs": [
+          {
+            "date": "2026-12-29",
+            "cadence": "LLM_OUTAGE",
+            "status": "outage",
+            "orders_count": 0,
+            "exposure_pct": null,
+            "est_port_vol_pct": null,
+            "lw_shrinkage_delta": null
+          },
           {
             "date": "2026-12-28",
             "cadence": "LLM_OUTAGE",
@@ -953,7 +974,7 @@
   "health": {
     "latest_market_date": "2026-12-29",
     "v1_day_uptime_pct": 58.8,
-    "v2_day_uptime_pct": 76.9,
+    "v2_day_uptime_pct": 71.4,
     "daily_matrix": [
       {
         "date": "2026-12-08",
@@ -1028,7 +1049,7 @@
       {
         "date": "2026-12-29",
         "v1": "outage",
-        "v2": "not_started"
+        "v2": "outage"
       }
     ],
     "notes": [
