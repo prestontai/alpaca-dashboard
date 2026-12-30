@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T15:06:35Z",
+  "generated_at_utc": "2026-12-30T15:09:15Z",
   "disclaimer": "Simulated paper trading experiment. Performance shown in % / indexed-100 units. Not financial advice.",
   "strategies": {
     "v1": {
@@ -9,26 +9,26 @@
       "universe_size": 16,
       "metrics": {
         "ai": {
-          "trading_days": 17,
+          "trading_days": 18,
           "start_date": "2026-12-03",
-          "end_date": "2026-12-29",
-          "cum_ret_pct": -2.45,
-          "ann_vol_pct": 13.6,
-          "sharpe": -3.01,
-          "sortino": -3.51,
+          "end_date": "2026-12-30",
+          "cum_ret_pct": -2.77,
+          "ann_vol_pct": 13.19,
+          "sharpe": -3.31,
+          "sortino": -3.83,
           "max_dd_pct": -6.48
         },
         "benchmark": {
-          "trading_days": 17,
+          "trading_days": 18,
           "start_date": "2026-12-03",
-          "end_date": "2026-12-29",
-          "cum_ret_pct": -0.29,
-          "ann_vol_pct": 20.27,
-          "sharpe": -0.45,
-          "sortino": -0.67,
+          "end_date": "2026-12-30",
+          "cum_ret_pct": -0.66,
+          "ann_vol_pct": 19.67,
+          "sharpe": -0.74,
+          "sortino": -1.07,
           "max_dd_pct": -7.05
         },
-        "active_alpha_pct": -2.16
+        "active_alpha_pct": -2.11
       },
       "series": {
         "dates": [
@@ -48,7 +48,8 @@
           "2026-12-23",
           "2026-12-24",
           "2026-12-28",
-          "2026-12-29"
+          "2026-12-29",
+          "2026-12-30"
         ],
         "ai_index": [
           100.0,
@@ -67,7 +68,8 @@
           97.15,
           97.71,
           97.68,
-          97.55
+          97.55,
+          97.23
         ],
         "benchmark_index": [
           100.0,
@@ -86,7 +88,8 @@
           99.14,
           100.0,
           99.7,
-          99.71
+          99.71,
+          99.34
         ],
         "ai_ret_pct": [
           0.0,
@@ -105,7 +108,8 @@
           -2.85,
           -2.29,
           -2.32,
-          -2.45
+          -2.45,
+          -2.77
         ],
         "benchmark_ret_pct": [
           0.0,
@@ -124,7 +128,8 @@
           -0.86,
           0.0,
           -0.3,
-          -0.29
+          -0.29,
+          -0.66
         ],
         "ai_drawdown_pct": [
           0.0,
@@ -143,7 +148,8 @@
           -3.28,
           -2.71,
           -2.75,
-          -2.87
+          -2.87,
+          -3.19
         ],
         "benchmark_drawdown_pct": [
           0.0,
@@ -162,7 +168,8 @@
           -0.86,
           0.0,
           -0.3,
-          -0.29
+          -0.29,
+          -0.66
         ],
         "active_spread_pct": [
           0.0,
@@ -181,7 +188,8 @@
           -1.99,
           -2.29,
           -2.02,
-          -2.16
+          -2.16,
+          -2.11
         ]
       },
       "holdings": [
@@ -191,9 +199,9 @@
           "weight_pct": 16.0
         },
         {
-          "symbol": "LLY",
-          "sector": "Healthcare",
-          "weight_pct": 13.0
+          "symbol": "AMZN",
+          "sector": "ConsDiscretionary",
+          "weight_pct": 13.5
         },
         {
           "symbol": "COST",
@@ -201,33 +209,38 @@
           "weight_pct": 12.0
         },
         {
-          "symbol": "HD",
-          "sector": "ConsDiscretionary",
-          "weight_pct": 11.0
-        },
-        {
-          "symbol": "AMZN",
-          "sector": "ConsDiscretionary",
-          "weight_pct": 8.0
-        },
-        {
           "symbol": "GE",
           "sector": "Industrials",
-          "weight_pct": 8.0
+          "weight_pct": 8.5
+        },
+        {
+          "symbol": "LLY",
+          "sector": "Healthcare",
+          "weight_pct": 7.5
         },
         {
           "symbol": "META",
           "sector": "CommServices",
-          "weight_pct": 7.0
+          "weight_pct": 7.5
+        },
+        {
+          "symbol": "HD",
+          "sector": "ConsDiscretionary",
+          "weight_pct": 5.5
+        },
+        {
+          "symbol": "XOM",
+          "sector": "EnergyUtilities",
+          "weight_pct": 5.5
         },
         {
           "symbol": "NEE",
           "sector": "EnergyUtilities",
-          "weight_pct": 5.0
+          "weight_pct": 4.0
         },
         {
-          "symbol": "WMT",
-          "sector": "ConsStaples",
+          "symbol": "UNH",
+          "sector": "Healthcare",
           "weight_pct": 4.0
         }
       ],
@@ -239,40 +252,47 @@
           "weight_pct": 19.0
         },
         {
-          "sector": "ConsStaples",
-          "weight_pct": 16.0
-        },
-        {
           "sector": "Financials",
           "weight_pct": 16.0
         },
         {
+          "sector": "ConsStaples",
+          "weight_pct": 12.0
+        },
+        {
           "sector": "Healthcare",
-          "weight_pct": 13.0
-        },
-        {
-          "sector": "Industrials",
-          "weight_pct": 8.0
-        },
-        {
-          "sector": "CommServices",
-          "weight_pct": 7.0
+          "weight_pct": 11.5
         },
         {
           "sector": "EnergyUtilities",
-          "weight_pct": 5.0
+          "weight_pct": 9.5
+        },
+        {
+          "sector": "Industrials",
+          "weight_pct": 8.5
+        },
+        {
+          "sector": "CommServices",
+          "weight_pct": 7.5
         }
       ],
       "activity": {
-        "total_orders": 16,
-        "live_success_days": 10,
+        "total_orders": 21,
+        "live_success_days": 11,
         "recovered_outage_days": 0,
         "unrecovered_outage_days": 7,
-        "day_uptime_pct": 58.8,
+        "day_uptime_pct": 61.1,
         "missing_trading_days": [
           "2026-12-08"
         ],
         "recent_runs": [
+          {
+            "date": "2026-12-30",
+            "status": "ok",
+            "orders_count": 5,
+            "invested_pct": 84.0,
+            "cash_pct": 16.0
+          },
           {
             "date": "2026-12-29",
             "status": "outage",
@@ -370,13 +390,6 @@
             "orders_count": 2,
             "invested_pct": 92.0,
             "cash_pct": 8.0
-          },
-          {
-            "date": "2026-12-07",
-            "status": "outage",
-            "orders_count": 0,
-            "invested_pct": null,
-            "cash_pct": null
           }
         ]
       }
@@ -994,7 +1007,7 @@
   },
   "health": {
     "latest_market_date": "2026-12-30",
-    "v1_day_uptime_pct": 58.8,
+    "v1_day_uptime_pct": 61.1,
     "v2_day_uptime_pct": 80.0,
     "daily_matrix": [
       {
@@ -1069,7 +1082,7 @@
       },
       {
         "date": "2026-12-30",
-        "v1": "missing",
+        "v1": "ok",
         "v2": "ok"
       }
     ],
