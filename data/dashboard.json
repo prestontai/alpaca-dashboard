@@ -1,11 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-30T15:09:15Z",
+  "generated_at_utc": "2026-12-30T23:44:14Z",
   "disclaimer": "Simulated paper trading experiment. Performance shown in % / indexed-100 units. Not financial advice.",
   "strategies": {
     "v1": {
       "name": "V1 LLM Portfolio Manager",
-      "subtitle": "Direct cross-sectional LLM allocation \u00b7 16 large-cap US equities",
+      "subtitle": "Retired 2026-12-30 \u00b7 Direct cross-sectional LLM allocation \u00b7 16 large-cap US equities",
+      "status": "archived",
+      "retired_date": "2026-12-30",
       "universe_size": 16,
       "metrics": {
         "ai": {
@@ -397,6 +399,7 @@
     "v2": {
       "name": "V2 Decoupled Quantamental",
       "subtitle": "Ledoit-Wolf covariance \u00b7 weekly quant factors + daily AI news overlay \u00b7 33 stocks",
+      "status": "active",
       "universe_size": 33,
       "metrics": {
         "ai_quant": {
@@ -1087,6 +1090,7 @@
       }
     ],
     "notes": [
+      "V1 LLM Manager retired after 2026-12-30 (historical record archived).",
       "V1 had 7 trading day(s) without a live LLM decision.",
       "V2 recovered automatically from an earlier LLM outage on 2 trading day(s).",
       "2 scheduled weekday gap(s) detected in historical logs."
