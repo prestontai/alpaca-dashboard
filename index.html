@@ -27,7 +27,7 @@
     <nav class="tabs" role="tablist" aria-label="Dashboard views">
       <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="v2">V2 Quantamental</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="v1">V1 LLM Manager</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="v1" id="tab-v1">V1 LLM Manager (Archived)</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="health">System Health</button>
     </nav>
 
@@ -56,8 +56,8 @@
         <div class="card chart-card">
           <div class="card-header">
             <div>
-              <h2>V1 LLM Manager Performance</h2>
-              <p class="card-sub">Direct LLM Portfolio vs. 16-Stock Equal-Weight Benchmark</p>
+              <h2>V1 LLM Manager Performance <span class="badge badge-archived">Archived</span></h2>
+              <p class="card-sub">Retired 2026-12-30 · Historical direct LLM portfolio vs. 16-stock Equal-Weight benchmark</p>
             </div>
             <div class="segmented" data-chart-toggle="v1">
               <button class="seg-btn active" data-mode="index">Indexed 100</button>
@@ -169,8 +169,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>V1 Exact Holdings &amp; Weights (%)</h2>
-              <p class="card-sub" id="v1-holdings-sub">Latest valid LLM portfolio allocation</p>
+              <h2>V1 Final Holdings &amp; Weights (%) <span class="badge badge-archived">Archived</span></h2>
+              <p class="card-sub" id="v1-holdings-sub">Final recorded LLM portfolio allocation at retirement</p>
             </div>
             <div class="controls">
               <input type="search" id="v1-search" class="input" placeholder="Filter ticker…" aria-label="Filter V1 ticker" />
@@ -213,7 +213,7 @@
           <div class="card-header">
             <div>
               <h2>Daily Execution Status Matrix</h2>
-              <p class="card-sub">Green = live success · Amber = recovered after outage · Red = outage · Gray = gap</p>
+              <p class="card-sub">Green = live success · Amber = recovered after outage · Red = outage · Gray = gap · Dashed = archived (ARC)</p>
             </div>
           </div>
           <div id="health-matrix"></div>
@@ -248,8 +248,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2>V1 Recent Runs</h2>
-                <p class="card-sub">Sanitized status, order count, and invested %</p>
+                <h2>V1 Recent Runs <span class="badge badge-archived">Archived</span></h2>
+                <p class="card-sub">Final historical runs before 2026-12-30 retirement</p>
               </div>
             </div>
             <div class="table-scroll">

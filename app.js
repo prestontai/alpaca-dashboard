@@ -64,6 +64,7 @@
       recovered: "Recovered",
       outage: "Outage",
       missing: "Missing",
+      archived: "Archived",
       not_started: "—",
     };
     const cls = `badge badge-${status || "missing"}`;
@@ -291,9 +292,9 @@
         toneClass(v2.metrics.ai_quant.cum_ret_pct)
       ),
       kpiCard(
-        "V1 AI Return",
+        v1.status === "archived" ? "V1 AI Return (Archived)" : "V1 AI Return",
         fmtPct(v1.metrics.ai.cum_ret_pct, true),
-        `Active alpha ${fmtPct(v1.metrics.active_alpha_pct, true)} · ${v1.metrics.ai.trading_days}d`,
+        `Active alpha ${fmtPct(v1.metrics.active_alpha_pct, true)} · ${v1.metrics.ai.trading_days}d${v1.retired_date ? ` · retired ${v1.retired_date}` : ""}`,
         toneClass(v1.metrics.ai.cum_ret_pct)
       ),
       kpiCard(
@@ -313,12 +314,13 @@
     renderV2Chart();
     renderV1Chart();
 
+    const v1Tag = v1.status === "archived" ? " (Archived)" : "";
     const rows = [
       { label: "V2 AI+Quant (Net)", m: v2.metrics.ai_quant, spread: v2.metrics.spread_vs_equal_weight_pct },
       { label: "V2 Quant-Only Twin (Net)", m: v2.metrics.quant_only, spread: v2.metrics.quant_only.cum_ret_pct !== null && v2.metrics.equal_weight.cum_ret_pct !== null ? v2.metrics.quant_only.cum_ret_pct - v2.metrics.equal_weight.cum_ret_pct : null },
       { label: "V2 Equal-Weight (Net)", m: v2.metrics.equal_weight, spread: 0 },
-      { label: "V1 AI Manager", m: v1.metrics.ai, spread: v1.metrics.active_alpha_pct },
-      { label: "V1 EW Benchmark", m: v1.metrics.benchmark, spread: 0 },
+      { label: `V1 AI Manager${v1Tag}`, m: v1.metrics.ai, spread: v1.metrics.active_alpha_pct },
+      { label: `V1 EW Benchmark${v1Tag}`, m: v1.metrics.benchmark, spread: 0 },
     ];
     document.querySelector("#comparison-table tbody").innerHTML = rows
       .map(
@@ -495,11 +497,12 @@
 
   function renderV1Tab() {
     const v1 = state.data.strategies.v1;
+    const retiredNote = v1.retired_date ? ` · retired ${v1.retired_date}` : "";
     document.getElementById("v1-kpis").innerHTML = [
-      kpiCard("V1 AI Return", fmtPct(v1.metrics.ai.cum_ret_pct, true), `Ann Vol ${fmtPct(v1.metrics.ai.ann_vol_pct)} · Sharpe ${fmtNum(v1.metrics.ai.sharpe)}`, toneClass(v1.metrics.ai.cum_ret_pct)),
+      kpiCard(v1.status === "archived" ? "V1 AI Return (Archived)" : "V1 AI Return", fmtPct(v1.metrics.ai.cum_ret_pct, true), `Ann Vol ${fmtPct(v1.metrics.ai.ann_vol_pct)} · Sharpe ${fmtNum(v1.metrics.ai.sharpe)}${retiredNote}`, toneClass(v1.metrics.ai.cum_ret_pct)),
       kpiCard("Active Alpha vs EW", fmtPct(v1.metrics.active_alpha_pct, true), `Benchmark ${fmtPct(v1.metrics.benchmark.cum_ret_pct, true)}`, toneClass(v1.metrics.active_alpha_pct)),
       kpiCard("Invested / Cash", `${v1.invested_pct.toFixed(1)}%`, `Cash reserve ${v1.cash_pct.toFixed(1)}% · ${v1.holdings.length} tickers`, "neu"),
-      kpiCard("Total Orders", String(v1.activity.total_orders || 0), `Day uptime ${fmtPct(v1.activity.day_uptime_pct, false, 1)}`, "neu"),
+      kpiCard("Total Orders", String(v1.activity.total_orders || 0), `Final day uptime ${fmtPct(v1.activity.day_uptime_pct, false, 1)}`, "neu"),
     ].join("");
 
     const secSelect = document.getElementById("v1-sector-filter");
@@ -521,19 +524,20 @@
 
   function renderHealthTab() {
     const d = state.data;
-    const v1a = d.strategies.v1.activity;
+    const v1 = d.strategies.v1;
+    const v1a = v1.activity;
     const v2a = d.strategies.v2.activity;
 
     document.getElementById("health-kpis").innerHTML = [
       kpiCard("V2 Day Uptime", fmtPct(v2a.day_uptime_pct, false, 1), `${v2a.live_success_days} ok · ${v2a.recovered_outage_days} recovered · ${v2a.unrecovered_outage_days} outage`, v2a.day_uptime_pct >= 90 ? "pos" : "amber"),
-      kpiCard("V1 Day Uptime", fmtPct(v1a.day_uptime_pct, false, 1), `${v1a.live_success_days} ok · ${v1a.recovered_outage_days} recovered · ${v1a.unrecovered_outage_days} outage`, v1a.day_uptime_pct >= 90 ? "pos" : "amber"),
+      kpiCard(v1.status === "archived" ? "V1 Final Uptime (Archived)" : "V1 Day Uptime", fmtPct(v1a.day_uptime_pct, false, 1), `${v1a.live_success_days} ok · ${v1a.recovered_outage_days} recovered · ${v1a.unrecovered_outage_days} outage`, v1.status === "archived" ? "neu" : (v1a.day_uptime_pct >= 90 ? "pos" : "amber")),
       kpiCard("Latest Market Date", d.health.latest_market_date || "n/a", `Updated ${d.generated_at_utc}`, "neu"),
       kpiCard("Missing Weekdays", String(new Set([...v1a.missing_trading_days, ...v2a.missing_trading_days]).size), "Excluding NYSE holidays", "neu"),
     ].join("");
 
     const matrix = d.health.daily_matrix || [];
     const headerRow = `<div class="matrix-label">Date</div>` + matrix.map((m) => `<div class="matrix-date">${esc(m.date.slice(5))}</div>`).join("");
-    const cellText = { ok: "OK", recovered: "REC", outage: "ERR", missing: "GAP", not_started: "·" };
+    const cellText = { ok: "OK", recovered: "REC", outage: "ERR", missing: "GAP", archived: "ARC", not_started: "·" };
     const v2Row = `<div class="matrix-label">V2</div>` + matrix.map((m) => `<div class="matrix-cell cell-${esc(m.v2)}" title="${esc(m.date)}: ${esc(m.v2)}">${cellText[m.v2] || "·"}</div>`).join("");
     const v1Row = `<div class="matrix-label">V1</div>` + matrix.map((m) => `<div class="matrix-cell cell-${esc(m.v1)}" title="${esc(m.date)}: ${esc(m.v1)}">${cellText[m.v1] || "·"}</div>`).join("");
     document.getElementById("health-matrix").innerHTML = `<div class="matrix-scroll"><div class="matrix-grid" style="--cols:${Math.max(1, matrix.length)}">${headerRow}${v2Row}${v1Row}</div></div>`;

@@ -449,7 +449,8 @@ h2 {
 }
 
 .badge-missing,
-.badge-not_started {
+.badge-not_started,
+.badge-archived {
   background: rgba(148, 163, 184, 0.1);
   color: var(--subtle);
 }
@@ -494,6 +495,7 @@ h2 {
 .cell-recovered { background: rgba(251, 191, 36, 0.18); color: var(--amber); border-color: rgba(251, 191, 36, 0.4); }
 .cell-outage { background: rgba(251, 113, 133, 0.2); color: var(--rose); border-color: rgba(251, 113, 133, 0.45); }
 .cell-missing { background: rgba(100, 116, 139, 0.14); color: var(--subtle); }
+.cell-archived { background: rgba(71, 85, 105, 0.12); color: #64748b; border-color: rgba(100, 116, 139, 0.35); border-style: dashed; }
 .cell-not_started { background: transparent; color: var(--subtle); border-style: dashed; }
 
 .notes-list {
